@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
+   Triton Schedule | Work
+  </title>
+<link href="images/favicon.png" rel="icon" type="image/png"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="tritonschedule.css" rel="stylesheet"/>
+</head>
+<body class="triton-page">
+<!-- NAVBAR -->
+<header class="navbar">
+<a class="logo" href="index.html">
+    Haneul Mo
+   </a>
+<nav class="main-nav">
+<a class="active" href="index.html">
+     Work
+    </a>
+<a href="me.html">
+     Me?
+    </a>
+<a href="littlethings.html">
+     Little Things
+    </a>
+</nav>
+<div class="hamburger">
+<i class="fa-solid fa-bars">
+</i>
+</div>
+</header>
+<main class="triton-main">
+<section class="triton-hero">
+<div class="triton-hero-inner"><div class="triton-hero-copy"><p class="triton-label">CHROME EXTENSION · INDEPENDENT PRODUCT</p><h1>
+      Triton Schedule
+     </h1><p class="triton-subtitle">
+      Bringing back a simpler way to see your week.
+     </p><a class="triton-link" href="https://chromewebstore.google.com/detail/edhbipblcbgfjgabafhkopcmebklonek" rel="noopener noreferrer" target="_blank">View on Chrome Web Store ↗</a></div>
+
+
+
+<div class="triton-visual">
+<img alt="Triton Schedule weekly calendar" onerror="this.hidden=true;this.nextElementSibling.hidden=false" src="images/triton-hero.png"/>
+<div class="triton-placeholder" hidden="">Weekly calendar screenshot</div>
+</div>
+</div>
+</section>
+<div class="triton-content">
+<section class="triton-section triton-intro">
+<div>
+<p class="triton-label">
+       01 / THE BEGINNING
+      </p>
+<h2>
+       It started with a small frustration.
+      </h2>
+<p>
+       When UCSD introduced its new Triton Student System (TSS), I realized how much I missed being able to see my classes laid out on a weekly calendar.
+      </p>
+<p>
+       That got me thinking: what if I could bring that experience back myself?
+      </p>
+<p>
+       What started as an idea for my own schedule eventually became an unofficial Chrome extension that other UCSD students could use too.
+      </p>
+</div>
+<aside class="triton-meta">
+<dl>
+<div>
+<dt>
+         Role
+        </dt>
+<dd>
+         Product Designer &amp; Developer
+        </dd>
+</div>
+<div>
+<dt>
+         Platform
+        </dt>
+<dd>
+         Chrome Extension
+        </dd>
+</div>
+<div>
+<dt>
+         Timeline
+        </dt>
+<dd>
+         November 2026
+        </dd>
+</div>
+<div>
+<dt>
+         Context
+        </dt>
+<dd>
+         Independent Project
+        </dd>
+</div>
+</dl>
+
+</aside>
+</section>
+<section class="triton-section">
+<p class="triton-label">
+      02 / THE PROBLEM
+     </p>
+<h2>
+      Why were students recreating schedules that already existed?
+     </h2>
+<p>
+      As I started noticing how other students were navigating the new TSS, I realized that I wasn't the only one experiencing this frustration.
+     </p>
+<p>
+      I saw students opening each registered course one by one just to check their class times and locations. Even then, some locations only displayed a classroom number without the building name, leaving students to figure out where they needed to go.
+     </p>
+<p>
+      What stood out to me even more was how students were finding their own ways around the problem. Some were drawing weekly calendars by hand, while others were setting aside time to manually transfer their classes into Google Calendar.
+     </p>
+<div class="triton-problems">
+<article>
+<div class="triton-card-top">
+<i aria-hidden="true" class="fa-solid fa-arrow-pointer">
+</i>
+<span>
+         01
+        </span>
+</div>
+<h3>
+        Repetitive navigation
+       </h3>
+<p>
+        Opening each course individually.
+       </p>
+</article>
+<article>
+<div class="triton-card-top">
+<i aria-hidden="true" class="fa-solid fa-location-dot">
+</i>
+<span>
+         02
+        </span>
+</div>
+<h3>
+        Incomplete locations
+       </h3>
+<p>
+        Classroom numbers without building names.
+       </p>
+</article>
+<article>
+<div class="triton-card-top">
+<i aria-hidden="true" class="fa-solid fa-pen-to-square">
+</i>
+<span>
+         03
+        </span>
+</div>
+<h3>
+        Handwritten schedules
+       </h3>
+<p>
+        Drawing weekly calendars from scratch.
+       </p>
+</article>
+<article>
+<div class="triton-card-top">
+<i aria-hidden="true" class="fa-solid fa-calendar-plus">
+</i>
+<span>
+         04
+        </span>
+</div>
+<h3>
+        Manual calendar entry
+       </h3>
+<p>
+        Recreating schedules in Google Calendar.
+       </p>
+</article>
+</div>
+<p>
+      These weren't necessarily things students wanted to do. They were extra steps they had to take just to make sense of their schedules.
+     </p>
+<p>
+      It made me wonder why students were spending so much time recreating something that could already exist within the system itself.
+     </p>
+<div class="triton-question">
+<p class="triton-label">
+       THE DESIGN QUESTION
+      </p>
+<h3>
+       How might we give students a clearer picture of their week without asking them to do more work?
+      </h3>
+</div>
+</section>
+<section class="triton-section">
+<p class="triton-label">
+      03 / THE SOLUTION
+     </p>
+<h2>
+      Bringing the calendar back.
+     </h2>
+<p>
+      Seeing how students were creating their own workarounds made me wonder: what if the calendar they were spending time recreating was already there when they opened TSS?
+     </p>
+<p>
+      Rather than building a separate scheduling platform, I wanted to create something that felt like a natural part of the existing system.
+     </p>
+<div class="triton-compare">
+<figure>
+<div class="triton-visual">
+<button type="button" class="triton-zoom" aria-label="Enlarge Original TSS screenshot"><img alt="Original TSS screenshot" onerror="this.parentElement.hidden=true;this.parentElement.nextElementSibling.hidden=false" src="images/triton-before.png"/><span class="triton-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Click to enlarge</span></button>
+<div class="triton-placeholder" hidden="">
+         Original TSS screenshot
+        </div>
+</div>
+<figcaption>
+        Before — Original TSS
+       </figcaption>
+</figure>
+<figure>
+<div class="triton-visual">
+<button type="button" class="triton-zoom" aria-label="Enlarge Triton Schedule screenshot"><img alt="Extension screenshot" onerror="this.parentElement.hidden=true;this.parentElement.nextElementSibling.hidden=false" src="images/triton-after.png"/><span class="triton-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Click to enlarge</span></button>
+<div class="triton-placeholder" hidden="">
+         Extension screenshot
+        </div>
+</div>
+<figcaption>
+        After — Triton Schedule
+       </figcaption>
+</figure>
+</div>
+<p>
+      This led me to design and develop Triton Schedule, a Chrome extension that automatically transforms course information into a visual weekly calendar directly within TSS.
+     </p>
+<p>
+      Beyond bringing back the calendar view, I also addressed the issue of incomplete classroom information by displaying both building names and classroom numbers.
+     </p>
+<div class="triton-quote">
+<h3>
+       What class do I have? When does it start? Where do I need to go?
+      </h3>
+<p>
+       Three questions I wanted students to answer at a glance.
+      </p>
+</div>
+</section>
+<section class="triton-section">
+<p class="triton-label">
+      04 / DESIGN DECISIONS
+     </p>
+<h2>
+      It's all in the details.
+     </h2>
+<p>
+      I wanted the calendar to be easy to scan without sacrificing the information students actually needed.
+     </p>
+<div class="triton-features">
+<article>
+<div class="triton-icon">
+<i aria-hidden="true" class="fa-solid fa-calendar-week">
+</i>
+</div>
+<div>
+<p class="triton-feature-label">
+         01 / FEATURE
+        </p>
+<h3>
+         A familiar weekly layout
+        </h3>
+<p>
+         A calendar format that makes class times, gaps, and recurring meetings easier to understand, including weekend classes.
+        </p>
+</div>
+</article>
+<article>
+<div class="triton-icon">
+<i aria-hidden="true" class="fa-solid fa-palette">
+</i>
+</div>
+<div>
+<p class="triton-feature-label">
+         02 / FEATURE
+        </p>
+<h3>
+         Color-coded courses
+        </h3>
+<p>
+         Distinct colors help students recognize their classes without repeatedly reading course titles.
+        </p>
+</div>
+</article>
+<article>
+<div class="triton-icon">
+<i aria-hidden="true" class="fa-solid fa-location-dot">
+</i>
+</div>
+<div>
+<p class="triton-feature-label">
+         03 / FEATURE
+        </p>
+<h3>
+         Complete classroom information
+        </h3>
+<p>
+         Building names and room numbers are displayed together, reducing the need to look up locations separately.
+        </p>
+</div>
+</article>
+<article>
+<div class="triton-icon">
+<i aria-hidden="true" class="fa-solid fa-list">
+</i>
+</div>
+<div>
+<p class="triton-feature-label">
+         04 / FEATURE
+        </p>
+<h3>
+         The right information, at a glance
+        </h3>
+<p>
+         Instructors, meeting types, and class times are visible directly within the calendar.
+        </p>
+</div>
+</article>
+<article>
+<div class="triton-icon">
+<i aria-hidden="true" class="fa-solid fa-clock">
+</i>
+</div>
+<div>
+<p class="triton-feature-label">
+         05 / FEATURE
+        </p>
+<h3>
+         Keeping the calendar relevant
+        </h3>
+<p>
+         Asynchronous courses are excluded from the timed calendar to avoid unnecessary clutter.
+        </p>
+</div>
+</article>
+</div>
+</section>
+<section class="triton-section">
+<p class="triton-label">
+      05 / DEVELOPMENT
+     </p>
+<h2>
+      Making the idea work.
+     </h2>
+<p>
+      Once I started building the extension, I realized that designing the calendar was only one part of the problem. Getting the right information to appear in the right place was just as important.
+     </p>
+<div class="triton-flow">
+<p class="triton-label">
+       FROM COURSE DATA TO CALENDAR
+      </p>
+<div class="triton-steps">
+<div>
+<i aria-hidden="true" class="fa-solid fa-database">
+</i>
+<span>
+         Retrieve course information
+        </span>
+</div>
+<div>
+<i aria-hidden="true" class="fa-solid fa-code">
+</i>
+<span>
+         Process meeting patterns and locations
+        </span>
+</div>
+<div>
+<i aria-hidden="true" class="fa-solid fa-calendar-check">
+</i>
+<span>
+         Generate the weekly calendar
+        </span>
+</div>
+</div>
+</div>
+<p>
+      I worked through challenges such as recurring meetings, different days of the week, asynchronous courses, incomplete location information, and loading performance.
+     </p>
+<p>
+      A calendar might look great, but if it shows a class on the wrong day, it isn't doing its job.
+     </p>
+</section>
+<section class="triton-section">
+<p class="triton-label">
+      06 / THE LAUNCH
+     </p>
+<h2>
+      From a personal project to a published extension.
+     </h2>
+<p>
+      What started as something I wanted for myself became something I could share with other students. In November 2026, I published Triton Schedule on the Chrome Web Store.
+     </p>
+<div class="triton-visual triton-launch-image">
+<img alt="Final product screenshot" onerror="this.hidden=true;this.nextElementSibling.hidden=false" src="images/triton-final.png"/>
+<div class="triton-placeholder" hidden="">
+       Final product screenshot
+      </div>
+</div>
+<div class="triton-cta">
+<div>
+<h3>
+        Triton Schedule
+       </h3>
+<p>
+        Available on the Chrome Web Store
+       </p>
+</div>
+<a class="triton-link" href="https://chromewebstore.google.com/detail/edhbipblcbgfjgabafhkopcmebklonek" rel="noopener noreferrer" target="_blank">
+       View live product ↗
+      </a>
+</div>
+</section>
+<section class="triton-section">
+<p class="triton-label">
+      07 / REFLECTION
+     </p>
+<h2>
+      What I learned along the way.
+     </h2>
+<p>
+      What I enjoyed most about this project was being able to take a problem I experienced in my everyday life and actually do something about it.
+     </p>
+<p>
+      Unlike a design that ends at the prototype stage, this was something I could build, publish, and continue improving.
+     </p>
+<p>
+      It also reminded me that improving an experience doesn't always mean redesigning an entire system. Sometimes, making the information that is already there more useful can make a difference.
+     </p>
+</section>
+<section class="triton-section">
+<p class="triton-label">
+      08 / WHAT'S NEXT
+     </p>
+<h2>
+      There's still more to explore.
+     </h2>
+<p>
+      I'm interested in continuing to improve the extension through student feedback and exploring ways to make the overall course planning experience more convenient.
+     </p>
+<ul class="triton-next">
+<li>
+<i aria-hidden="true" class="fa-solid fa-bolt">
+</i>
+       Improving loading performance
+      </li>
+<li>
+<i aria-hidden="true" class="fa-solid fa-magnifying-glass">
+</i>
+       Simplifying course discovery
+      </li>
+<li>
+<i aria-hidden="true" class="fa-solid fa-calendar-plus">
+</i>
+       Exploring additional planning features
+      </li>
+<li>
+<i aria-hidden="true" class="fa-solid fa-comments">
+</i>
+       Gathering more student feedback
+      </li>
+</ul>
+</section>
+</div>
+</main>
+<nav class="project-footer-nav" aria-label="Project navigation">
+<a href="index.html">
+    <span class="triton-back-arrow" aria-hidden="true">←</span> Back to all work
+   </a>
+</nav>
+<footer id="contact">
+<p>
+    © 2026 by Haneul Mo
+   </p>
+<div class="footer-info">
+<div>
+<h4>
+      Email
+     </h4>
+<p>
+      littlemo.artstudio@gmail.com
+     </p>
+</div>
+<div>
+<h4>
+      Follow
+     </h4>
+<div class="social-icons">
+<!-- <a href="https://github.com/YOURUSERNAME" target="_blank">
+            <i class="fa-brands fa-github"></i>
+        </a>
+
+        <a href="https://linkedin.com/in/YOURUSERNAME" target="_blank">
+            <i class="fa-brands fa-linkedin-in"></i>
+        </a> -->
+<a href="https://instagram.com/littlemo_art" target="_blank">
+<i class="fa-brands fa-instagram">
+</i>
+</a>
+<a href="https://tiktok.com/@littlemo_art" target="_blank">
+<i class="fa-brands fa-tiktok">
+</i>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<script src="script.js">
+</script>
+<dialog class="triton-lightbox" aria-label="Enlarged screenshot">
+  <button type="button" class="triton-lightbox-close" aria-label="Close enlarged screenshot">&times;</button>
+  <img alt="" />
+  <p class="triton-lightbox-caption"></p>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector('.triton-lightbox');
+  const image = dialog.querySelector('img');
+  let trigger;
+  document.querySelectorAll('.triton-zoom').forEach(button => {
+    button.addEventListener('click', () => {
+      const source = button.querySelector('img');
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      dialog.querySelector('.triton-lightbox-caption').textContent = button.closest('figure').querySelector('figcaption').textContent.trim();
+      trigger = button;
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { if (trigger) trigger.focus(); });
+})();
+</script>
+</body>
+</html>
