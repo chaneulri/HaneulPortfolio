@@ -33,9 +33,9 @@
 .spotlight img { height: auto; object-fit: contain }
 .collection:not(.filtered) .piece:nth-child(4) { grid-column: span 7 }
 .collection:not(.filtered) .piece:nth-child(5) { grid-column: span 5 }
-.collection:not(.filtered) .piece:nth-child(n+8) { grid-column: span 4 }
+.collection:not(.filtered) .piece:nth-child(n+8) { grid-column: span 6 }
 .crop { height: min(31vw,410px); overflow: hidden; border-radius: 14px }
-.collection:not(.filtered) .piece:nth-child(n+8) .crop { height: min(22vw,290px) }
+.collection:not(.filtered) .piece:nth-child(n+8) .crop { height: min(30vw,390px) }
 .caption { align-items: baseline; padding: 14px 5px 0 0 }
 .caption p { color: #cec3c7; font-size: 14px }
 .collection h3 { letter-spacing: -.045em }

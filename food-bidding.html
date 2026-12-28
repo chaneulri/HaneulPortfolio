@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
+   Food Bidding | Work
+  </title>
+<link href="images/shared/favicon.png" rel="icon" type="image/png"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="food-bidding.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="portfolio.js"></script>
+</head>
+<body class="food-page portfolio">
+<!-- NAVBAR -->
+<header class="navbar">
+    <a class="signature" href="index.html" aria-label="Haneul Mo, home">H<span>ANEUL </span>M<span>O</span><b>.</b></a>
+
+    <nav class="main-nav" id="links" aria-label="Main">
+      <a href="index.html#selected" class="active">Work</a>
+      <a href="me.html">Me?</a>
+      <a href="littlethings.html">Little Things</a>
+    </nav>
+
+  </header>
+<main class="case-page editorial-case food-wrap">
+<section class="project-hero">
+  <div class="project-hero-inner">
+    <div class="project-hero-copy">
+      <p class="project-hero-label">MOBILE APP · INTERACTION DESIGN</p>
+      <h1>Food Bidding</h1>
+      <p class="project-hero-subtitle">Ten coins to help friends decide what to eat.</p>
+      <a class="project-hero-link" href="https://www.figma.com/proto/EV8hTw6lTBCrIuDRjBbIFU/Food-Bidding?page-id=0%3A1&amp;node-id=49-34&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=1%3A2" target="_blank" rel="noopener noreferrer">Open in Figma <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M1 11L11 1M2 1H11V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+    <div class="project-hero-media">
+      <img src="food/foodBidding_hero.webp" alt="Food Bidding welcome and results screens">
+    </div>
+  </div>
+</section>
+<div class="editorial-intro">
+  <section class="case-section">
+    <h2>Overview</h2>
+<p>The idea for Food Bidding came from my own experience with my friends. Whenever we hang out, deciding what to eat can take hours. We go back and forth between different options, and by the time we finally decide, we have already wasted so much time. I wanted to find a way to make that process easier while still considering what everyone wants.</p>
+<p>I designed an interactive mobile prototype where each person gets 10 virtual coins to distribute among food choices. The app combines everyone’s bids and reveals the winning option.</p>
+  </section>
+  <section class="case-info">
+    <div><h3>Role</h3><p>UX/UI Designer</p></div>
+    <div><h3>Tools</h3><p>Figma</p></div>
+    <div><h3>Context</h3><p>CSE 170 · Fall 2026</p></div>
+  </section>
+</div>
+
+<section class="case-section">
+  <p class="editorial-label">01 — NEEDFINDING &amp; IDEATION</p>
+  <h2>What if deciding what to eat felt more like a game?</h2>
+<p>To see if other people experienced the same problem, I observed groups at Price Center and interviewed two people. I noticed groups checking their phones, looking at menus and discussing their options. One interviewee usually went along with their friends, while the other said their group took turns choosing.</p>
+<blockquote>“We have trouble deciding every time lol. so we take turn choosing the place.”</blockquote>
+  <div class="gallery food-screen-pair"><figure><button type="button" aria-label="Enlarge First sketch · five coins per person"><img src="food/foodBidding_brainstorm.webp" alt="First sketch · five coins per person" loading="lazy"></button><figcaption>First sketch · five coins per person</figcaption></figure><figure><button type="button" aria-label="Enlarge Early flow · ten coins and a shared result"><img src="food/foodBidding_sketches.webp" alt="Early flow · ten coins and a shared result" loading="lazy"></button><figcaption>Early flow · ten coins and a shared result</figcaption></figure></div>
+<p>I explored ideas inspired by dating apps, elections, auctions and the Wheel of Fortune. I ended up choosing bidding because I wanted people to be able to show how much they preferred one option over another, instead of only being able to vote for one.</p>
+</section>
+<section class="case-section">
+  <p class="editorial-label">02 — INTERACTION DESIGN</p>
+  <h2>Keeping the experience simple</h2>
+<p>My initial design included a restaurant finder and suggested meeting areas. As I worked on the prototype, I realized those features were taking away from the main purpose of the app. I decided to focus on four main steps: inviting friends, adding choices, bidding and viewing the results.</p>
+  <div class="gallery food-final-grid"><figure><button type="button" aria-label="Enlarge Invite friends"><img src="food/inviteFriends.webp" alt="Invite friends" loading="lazy"></button><figcaption>Invite friends</figcaption></figure><figure><button type="button" aria-label="Enlarge Add choices"><img src="food/addChoices.webp" alt="Add choices" loading="lazy"></button><figcaption>Add choices</figcaption></figure><figure><button type="button" aria-label="Enlarge Split ten coins"><img src="food/placeBids.webp" alt="Split ten coins" loading="lazy"></button><figcaption>Split ten coins</figcaption></figure><figure><button type="button" aria-label="Enlarge See the group pick"><img src="food/viewResult.webp" alt="See the group pick" loading="lazy"></button><figcaption>See the group pick</figcaption></figure></div>
+<p>I used familiar plus and minus buttons so users could adjust their coins without having to learn a new interaction. I also used purple for the main actions and yellow to highlight important information, especially the winning food. I wanted the app to feel playful without making it difficult to use.</p>
+</section>
+<section class="case-section">
+  <p class="editorial-label">03 — TESTING &amp; ITERATION</p>
+  <h2>Easy to navigate doesn’t always mean easy to understand.</h2>
+  <div class="food-stats"><span><strong>2</strong> participants</span><span><strong>5</strong> tasks</span><span><strong>3</strong> key findings</span></div>
+<p>Both participants knew how to add and remove choices. Where they got stuck was understanding how the group would decide.</p>
+<h3>What I learned and what I’d improve</h3>
+<ul class="improvements">
+  <li><strong>Coins</strong><span>One participant tried to submit with coins left over. I’d make the remaining balance more noticeable and explain that all 10 coins need to be used.</span></li>
+  <li><strong>Group bidding</strong><span>That same participant didn’t realize everyone was bidding until they saw the results. I added a waiting screen to show that other bids were still coming in.</span></li>
+  <li><strong>App purpose</strong><span>The other participant could see themselves using the app with friends, but couldn’t tell what it did at first glance. I’d introduce the idea on the first screen with food imagery and a short explanation.</span></li>
+</ul>
+<h3>Making the results clearer</h3>
+  <div class="gallery food-three-screen"><figure><button type="button" aria-label="Enlarge Before · a small × to exit"><img src="food/resultBefore.webp" alt="Before · a small × to exit" loading="lazy"></button><figcaption>Before · a small × to exit</figcaption></figure><figure><button type="button" aria-label="Enlarge After · a clear Done button"><img src="food/viewResult.webp" alt="After · a clear Done button" loading="lazy"></button><figcaption>After · a clear Done button</figcaption></figure><figure><button type="button" aria-label="Enlarge New · waiting for friends"><img src="food/waiting.webp" alt="New · waiting for friends" loading="lazy"></button><figcaption>New · waiting for friends</figcaption></figure></div>
+<p>Peer feedback also pointed out that the exit option was easy to miss. I added a Done button because users are more likely to want to finish after deciding what to eat.</p>
+<h3>What happens when there’s a tie?</h3>
+<p>One piece of feedback that stood out to me was what would happen if everyone split their coins equally. I remembered the spinning wheel from my original brainstorming and thought it would be a fun way to resolve a tie without making users go through the same process over and over again.</p>
+  <div class="gallery food-three-screen"><figure><button type="button" aria-label="Enlarge Host chooses how to break the tie"><img src="food/chooseTiebreaker.webp" alt="Host chooses how to break the tie" loading="lazy"></button><figcaption>Host chooses how to break the tie</figcaption></figure><figure><button type="button" aria-label="Enlarge Only tied choices get a slice"><img src="food/spinTheWheel.webp" alt="Only tied choices get a slice" loading="lazy"></button><figcaption>Only tied choices get a slice</figcaption></figure><figure><button type="button" aria-label="Enlarge Everyone sees the same winner"><img src="food/revealWinner.webp" alt="Everyone sees the same winner" loading="lazy"></button><figcaption>Everyone sees the same winner</figcaption></figure></div>
+<p>Users can either bid again between the tied choices or let the wheel decide. I wanted to give them both options so they can choose whether to keep voting or leave it up to luck. These updated designs have not been tested in a follow-up study.</p>
+</section>
+<section class="case-section" id="try">
+  <p class="editorial-label">04 — PROTOTYPE</p>
+  <h2>Try the interactive prototype.</h2>
+  <p>Try creating a group, adding food choices, placing bids, and viewing the results.</p>
+  <h3 class="try-me">TRY ME</h3>
+  <div class="food-prototype-embed">
+    <iframe allowfullscreen="" loading="lazy" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FEV8hTw6lTBCrIuDRjBbIFU%2FFood-Bidding%3Fpage-id%3D0%253A1%26node-id%3D49-34%26scaling%3Dscale-down%26content-scaling%3Dfixed%26starting-point-node-id%3D1%253A2" title="Food Bidding Figma prototype"></iframe>
+  </div>
+  <div class="project-cta">
+    <div class="project-cta-copy">
+      <h3>Food Bidding</h3>
+      <p>Explore the interactive prototype</p>
+    </div>
+    <a class="project-cta-button" href="https://www.figma.com/proto/EV8hTw6lTBCrIuDRjBbIFU/Food-Bidding?page-id=0%3A1&amp;node-id=49-34&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=1%3A2" target="_blank" rel="noopener noreferrer">Open in Figma <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M1 11L11 1M2 1H11V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  </div>
+</section>
+<section class="case-section">
+  <p class="editorial-label">05 — REFLECTION</p>
+  <h2>Final outcome &amp; reflection</h2>
+<p>I ended up with an interactive prototype that brings together group creation, shared food choices, coin-based bidding and tie resolution. One of the biggest things I learned was that just because users know what to click doesn’t mean they understand how the app works. Since I already knew the concept, some things seemed obvious to me that weren’t obvious to first-time users.</p>
+</section>
+<dialog aria-label="Enlarged design"><button aria-label="Close">×</button><img alt=""></dialog></main>
+<script src="food-bidding.js" defer></script>
+<nav class="project-footer-nav" aria-label="Project navigation">
+  <a href="index.html#selected"><span class="back-arrow" aria-hidden="true">←</span> Back to all work</a>
+</nav>
+<footer id="contact">
+    <p>© 2026 by Haneul Mo</p>
+
+    <a class="mail" href="mailto:littlemo.artstudio@gmail.com">littlemo.artstudio@gmail.com</a>
+    <div class="social-icons">
+      <a href="https://instagram.com/littlemo_art" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="https://tiktok.com/@littlemo_art" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M13 2h3.6c.3 3.1 2.1 5 5.1 5.3v3.6c-2-.1-3.7-.7-5.1-1.8v6.5A6.8 6.8 0 1 1 11 8.9v3.8a3.1 3.1 0 1 0 2 2.9Z"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+<script src="script.js">
+</script>
+</body></html>
