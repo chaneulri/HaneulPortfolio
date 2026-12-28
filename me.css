@@ -70,7 +70,7 @@ nav a {
 
 nav a:hover,
 nav a.active {
-  color: #ff5f82;
+  color: var(--color-accent);
 }
 
 .hamburger {
@@ -102,7 +102,7 @@ nav a.active {
   font-weight: 600;
   letter-spacing: 2.4px;
   text-transform: uppercase;
-  color: #ff5f82;
+  color: var(--color-accent);
 }
 
 .hero .eyebrow {
@@ -652,7 +652,7 @@ nav a.active {
   font-size: clamp(17px, 2.4vw, 17px) !important;
   font-weight: 500 !important;
   line-height: 1.65 !important;
-  color: #ff5f82 !important;
+  color: var(--color-accent) !important;
 }
 
 
@@ -668,7 +668,7 @@ footer {
   justify-content: space-between;
   align-items: center;
   background: #fff;
-  border-top: 1px solid #ececec;
+  border-top: 1px solid var(--color-border-light);
 }
 
 footer > p {
@@ -708,7 +708,7 @@ footer > p {
 }
 
 .social-icons a:hover {
-  color: #ff5f82;
+  color: var(--color-accent);
   transform: translateY(-2px);
 }
 

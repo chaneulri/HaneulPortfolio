@@ -8,33 +8,9 @@
   --vals-cream: #fffdf2;
   --vals-red: #ef2536;
   --vals-green: #31c94b;
-  --vals-ink: #292929;
+  --vals-ink: var(--color-text-dark);
   --vals-muted: #6f6f68;
 }
-
-.vals-hero {
-  background: #FFF9ED;
-}
-
-.vals-hero .vals-kicker {
-  margin-bottom: 16px;
-  color: var(--vals-orange);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.vals-hero h1 {
-  font-size: 50px;
-  max-width: 620px;
-  color: var(--vals-ink);
-}
-
-.vals-hero img {
-  max-height: 420px;
-  width: auto;
-}
-
 
 .vals-problem {
   background: var(--vals-cream);
@@ -289,11 +265,6 @@
   max-height: 560px;
 }
 
-.vals-try-me {
-  margin-top: 70px;
-  color: var(--vals-orange);
-}
-
 .vals-prototype-embed {
   width: 100%;
   height: 680px;
@@ -307,10 +278,6 @@
   width: 100%;
   height: 100%;
   border: 0;
-}
-
-.vals-prototype-link {
-  color: var(--vals-orange);
 }
 
 .vals-future {
@@ -378,10 +345,6 @@
 }
 
 @media (max-width: 650px) {
-  .vals-hero .vals-kicker {
-    font-size: 11px;
-  }
-
   .vals-workflow-grid,
   .vals-future-grid {
     grid-template-columns: 1fr;

@@ -9,24 +9,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sunrise in Bagan | Work</title>
-  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="icon" type="image/png" href="images/shared/favicon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="portfolio.js"></script>
 </head>
 
-<body class="work-body">
+<body class="work-body photography-project-page portfolio">
 <!-- NAVBAR -->
   <header class="navbar">
-    <a href="index.html" class="logo">Haneul Mo</a>
+    <a class="signature" href="index.html" aria-label="Haneul Mo, home">H<span>ANEUL </span>M<span>O</span><b>.</b></a>
 
-    <nav class="main-nav">
-      <a href="index.html" class="active">Work</a>
+    <nav class="main-nav" id="links" aria-label="Main">
+      <a href="index.html#selected" class="active">Work</a>
       <a href="me.html">Me?</a>
       <a href="littlethings.html">Little Things</a>
     </nav>
 
-    <div class="hamburger">
-      <i class="fa-solid fa-bars"></i>
-    </div>
   </header>
 
 <main class="photo-project">
@@ -46,14 +45,12 @@
         There was a special kind of calm and peacefulness to it that I still remember.
       </p>
 
-      <div class="photo-meta">
-        <p><strong>Bagan, Myanmar · 2019</strong></p>
-        <p><strong>iPhone 7+</strong></p>
-        </div>
+      <dl class="photo-meta photography-meta">
+        <div><dt>Location &amp; Year</dt><dd>Bagan, Myanmar · 2019</dd></div>
+        <div><dt>Shot on</dt><dd>iPhone 7 Plus</dd></div>
+      </dl>
 
-      <div class="back-to-work">
-        <a href="index.html">← all work</a>
-      </div>
+      
 
     </aside>
 
@@ -121,38 +118,25 @@
 
 </main>
 
-  <footer id="contact">
+  
+<nav class="project-footer-nav" aria-label="Project navigation">
+  <a href="index.html"><span class="back-arrow" aria-hidden="true">←</span> Back to all work</a>
+</nav>
+<footer id="contact">
     <p>© 2026 by Haneul Mo</p>
 
-    <div class="footer-info">
-      <div>
-        <h4>Email</h4>
-        <p>littlemo.artstudio@gmail.com</p>
-      </div>
-
-      
-        <div>
-    <h4>Follow</h4>
-
+    <a class="mail" href="mailto:littlemo.artstudio@gmail.com">littlemo.artstudio@gmail.com</a>
     <div class="social-icons">
-       <!-- <a href="https://github.com/YOURUSERNAME" target="_blank">
-            <i class="fa-brands fa-github"></i>
-        </a>
-
-        <a href="https://linkedin.com/in/YOURUSERNAME" target="_blank">
-            <i class="fa-brands fa-linkedin-in"></i>
-        </a> -->
-
-        <a href="https://instagram.com/littlemo_art" target="_blank">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://tiktok.com/@littlemo_art" target="_blank">
-            <i class="fa-brands fa-tiktok"></i>
-        </a>
-    </div>
-</div>
-      
+      <a href="https://instagram.com/littlemo_art" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="https://tiktok.com/@littlemo_art" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M13 2h3.6c.3 3.1 2.1 5 5.1 5.3v3.6c-2-.1-3.7-.7-5.1-1.8v6.5A6.8 6.8 0 1 1 11 8.9v3.8a3.1 3.1 0 1 0 2 2.9Z"/>
+        </svg>
+      </a>
     </div>
   </footer>
   <script src="script.js"></script>

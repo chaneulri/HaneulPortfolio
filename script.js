@@ -23,31 +23,31 @@ const nextFlow = document.getElementById("nextFlow");
 
 const flows = [
   {
-    img: "images/userflow-home.jpg",
+    img: "images/in-a-box/userflow-home.jpg",
     label: "Home"
   },
   {
-    img: "images/userflow-recipe-guide.jpg",
+    img: "images/in-a-box/userflow-recipe-guide.jpg",
     label: "Recipe Guide"
   },
   {
-    img: "images/userflow-packages.jpg",
+    img: "images/in-a-box/userflow-packages.jpg",
     label: "Packages Offered"
   },
   {
-    img: "images/userflow-bake.jpg",
+    img: "images/in-a-box/userflow-bake.jpg",
     label: "Bake at Home Sets"
   },
   {
-    img: "images/userflow-ingredients.jpg",
+    img: "images/in-a-box/userflow-ingredients.jpg",
     label: "Ingredients"
   },
   {
-    img: "images/userflow-contact.jpg",
+    img: "images/in-a-box/userflow-contact.jpg",
     label: "Contact Us"
   },
   {
-    img: "images/userflow-other-items.jpg",
+    img: "images/in-a-box/userflow-other-items.jpg",
     label: "Other Items"
   }
 ];
@@ -148,13 +148,13 @@ const prevWireframeModal = document.getElementById("prevWireframeModal");
 const nextWireframeModal = document.getElementById("nextWireframeModal");
 
 const wireframes = [
-  "images/wireframe-home.png",
-  "images/wireframe-recipe-guide.png",
-  "images/wireframe-packages.png",
-  "images/wireframe-bake.png",
-  "images/wireframe-ingredients.png",
-  "images/wireframe-contact.png",
-  "images/wireframe-other-items.png"
+  "images/in-a-box/wireframe-home.png",
+  "images/in-a-box/wireframe-recipe-guide.png",
+  "images/in-a-box/wireframe-packages.png",
+  "images/in-a-box/wireframe-bake.png",
+  "images/in-a-box/wireframe-ingredients.png",
+  "images/in-a-box/wireframe-contact.png",
+  "images/in-a-box/wireframe-other-items.png"
 ];
 
 let currentWireframe = 0;
@@ -457,6 +457,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // mouse script
 
 const canvas = document.getElementById("paint-trail");
+if (canvas) {
 const ctx = canvas.getContext("2d");
 
 let W = window.innerWidth;
@@ -979,3 +980,42 @@ function animate(now) {
 }
 
 requestAnimationFrame(animate);
+}
+
+// Shared sticky navigation
+function updateNavbarShadow() {
+  document.querySelector('.navbar')?.classList.toggle('is-scrolled', window.scrollY > 4);
+}
+window.addEventListener('scroll', updateNavbarShadow, { passive: true });
+updateNavbarShadow();
+
+// Case study screenshot lightbox and missing-image fallbacks
+document.addEventListener('DOMContentLoaded', () => {
+  const dialog = document.querySelector('.triton-lightbox');
+  if (dialog) {
+    const image = dialog.querySelector('img');
+    let trigger;
+    document.querySelectorAll('.triton-zoom').forEach(button => {
+      button.addEventListener('click', () => {
+        const source = button.querySelector('img');
+        image.src = source.currentSrc || source.src;
+        image.alt = source.alt;
+        dialog.querySelector('.triton-lightbox-caption').textContent = button.closest('figure').querySelector('figcaption').textContent.trim();
+        trigger = button;
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => trigger?.focus());
+  }
+  document.querySelectorAll('[data-image-fallback]').forEach(img => {
+    const fallback = () => {
+      const target = img.dataset.imageFallback === 'parent' ? img.parentElement : img;
+      target.hidden = true;
+      if (target.nextElementSibling) target.nextElementSibling.hidden = false;
+    };
+    img.addEventListener('error', fallback);
+    if (img.complete && !img.naturalWidth) fallback();
+  });
+});

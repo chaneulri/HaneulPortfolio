@@ -1,0 +1,218 @@
+.work-page {
+  --pink: #ff8fb3;
+  padding: 0;
+}
+.work-page :focus-visible { outline: 3px solid var(--pink); outline-offset: 5px }
+.work-page :is(a,button) { scroll-margin-top: 115px }
+.work-bar, .caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.work-page h2 span {color:var(--pink)}
+.work-bar { border-top: 1px solid #51484c; padding: 24px 0; flex-wrap: wrap; gap: 12px }
+.work-bar h2 { font-size: clamp(25px,2.5vw,36px); letter-spacing: -.05em }
+.work-filters { margin: 0; gap: 0 clamp(15px,2vw,30px) }
+.filter-btn { color: #eee; min-height: 44px; padding: 0 }
+.collection { display: grid; grid-template-columns: repeat(12,1fr); gap: 44px 2.5% }
+.collection .project-item { aspect-ratio: auto; background: none; grid-column: span 6 }
+.collection .spotlight {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  grid-column: 1/-1;
+  background: #e1e3ff;
+  color: #201e35;
+  border-radius: 22px;
+}
+.collection .hidden { display: none }
+.spotlight div { padding: 9% 0 9% 12% }
+.spotlight strong { font-size: 13px; letter-spacing: .12em; text-transform: uppercase }
+.spotlight h3 { font-size: clamp(32px,4vw,54px); line-height: 1.1; margin: 22px 0 6px }
+.spotlight p + p { margin: 24px 0; max-width: 38ch }
+.spotlight img { height: auto; object-fit: contain }
+.collection:not(.filtered) .piece:nth-child(4) { grid-column: span 7 }
+.collection:not(.filtered) .piece:nth-child(5) { grid-column: span 5 }
+.collection:not(.filtered) .piece:nth-child(n+8) { grid-column: span 4 }
+.crop { height: min(31vw,410px); overflow: hidden; border-radius: 14px }
+.collection:not(.filtered) .piece:nth-child(n+8) .crop { height: min(22vw,290px) }
+.caption { align-items: baseline; padding: 14px 5px 0 0 }
+.caption p { color: #cec3c7; font-size: 14px }
+.collection h3 { letter-spacing: -.045em }
+.caption h3 { font-size: clamp(21px,2vw,28px) }
+.caption::after, .spotlight b::after {
+  display: inline-block;
+  content: "";
+  width: .85em;
+  height: .85em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21L21 3M4 3H21V20' stroke='black' stroke-width='2.5' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
+  margin-left: 8px;
+  transition: transform .25s;
+  font-family: sans-serif;
+}
+.caption::after { color: var(--pink); font-size: 26px }
+.work-page a:is(:hover,:focus-visible) :is(.caption,b)::after { transform: translate(3px,-3px) }
+.collection a:is(:hover,:focus-visible) img { transform: scale(1.035) }
+
+.work-page { background:transparent }
+@keyframes palette {
+  0%, 9% { background-color:#1b1719 }
+  38% { background-color:#292037 }
+  73% { background-color:#401b35 }
+  100% { background-color:#52182f }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:scroll()) {
+    .work-body { animation:palette linear both; animation-timeline:scroll(root) }
+  }
+}
+@media(max-width:760px) {
+  .collection { display: flex; flex-direction: column; gap: 32px }
+  .collection .spotlight { grid-template-columns: 1fr }
+  .spotlight div { padding: 28px 7% 0 }
+  .spotlight img { margin: -3% 0 }
+  .crop,.collection:not(.filtered) .piece:nth-child(n+8) .crop { height: 64vw }
+  .filter-btn { font-size: 13px; letter-spacing: 0 }
+}
+@keyframes enter { from { opacity: 0; transform: translateY(14px) } }
+@media(prefers-reduced-motion:no-preference) {
+}
+@media(prefers-reduced-motion:reduce) {
+  .work-page *, .work-page *::after { transition: none !important; animation: none !important }
+  .collection a:is(:hover,:focus-visible) img { transform: none }
+}
+
+/* Progressive scroll effects. Text and focus targets stay stationary. */
+@keyframes lift {from {translate:0 14%;rotate:-5deg} to {translate:0 0;rotate:0deg}}
+@keyframes uncover {from {clip-path:inset(0 0 28% round 14px)} to {clip-path:inset(0 round 14px)}}
+@keyframes drift {from {translate:0 -3%} to {translate:0 3%}}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline: view()) {
+    .spotlight,.crop {view-timeline-name:--section}
+    .spotlight img {animation:lift linear both;animation-timeline:--section;animation-range:entry 0% entry 85%}
+    .crop {animation:uncover linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    .crop img {scale:1.065;animation:drift linear both;animation-timeline:--section}
+    .piece:focus-visible .crop {animation:none}
+  }
+}
+
+/* Isolate the artwork behind the homepage, with native scrolling and hit testing. */
+#threads {position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.work-page {position:relative}
+#threads {z-index:-1}
+@media (forced-colors:active), (prefers-reduced-motion:reduce) {
+  #threads {display:none}
+}
+
+/* Embers sit above the ink but behind all content. */
+.embers {position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.embers i {
+  position:absolute;bottom:-18px;
+  animation:rise var(--duration) linear var(--offset) infinite;
+}
+.embers i::before {
+  content:"";display:block;width:var(--size);height:var(--size);
+  border-radius:50%;background:currentColor;
+  box-shadow:0 0 5px currentColor,0 0 12px currentColor;
+  animation:glimmer var(--beat) ease-in-out var(--offset) infinite alternate;
+}
+.embers .star::before {
+  clip-path:polygon(50% 0,60% 37%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 37%);
+}
+.embers .star {filter:drop-shadow(0 0 4px currentColor)}
+.embers .coal::before {height:calc(var(--size) * 2.4);rotate:18deg}
+@keyframes rise {
+  0% {transform:translate(0,0);opacity:0}
+  12% {opacity:.95}
+  37% {transform:translate(var(--sway),-37vh)}
+  64% {transform:translate(calc(var(--sway) * -.48),-64vh);opacity:.85}
+  100% {transform:translate(var(--sway),-103vh);opacity:0}
+}
+@keyframes glimmer {
+  from {opacity:.26;transform:scale(.52)}
+  to {opacity:1;transform:scale(1.12)}
+}
+@media(max-width:600px){.embers i:nth-child(n+34){display:none}}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+  .embers {display:none}
+}
+
+.work-body {overflow-x:clip}
+.orbit svg {display:block;width:100%;position:relative}
+.orbit img {
+  position:absolute;left:7.77%;top:3.62%;width:84.04%;aspect-ratio:1;
+  object-fit:cover;border-radius:50%;
+}
+@media(max-width:650px){.cover .orbit {width:40%;align-self:center;margin:0 0 18px}}
+@media(prefers-reduced-motion:no-preference){
+  .navbar.show-name .signature {animation:signature-in .35s ease-out}
+  @keyframes signature-in {from {opacity:0;transform:translateY(6px)}}
+}
+.cover {
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  padding:clamp(44px,6vw,88px) 0;scroll-margin-top:var(--bar)
+}
+.orbit {width:25%;margin-right:5%;position:relative}
+#selected {scroll-margin-top:var(--bar)}
+@media(max-width:650px){
+  .cover {padding:40px 0 32px;flex-direction:column-reverse;align-items:flex-start}
+  .orbit {width:30%;align-self:flex-end;margin:0 0 4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .revealed {animation:enter .48s ease-out backwards}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(:has(.opening)) {scroll-behavior:smooth}
+  .orbit {transition:rotate .4s ease-out}
+}
+@font-face {font-family:Fraunces;src:url(fonts/Fraunces.ttf);font-weight:900;font-display:swap}
+@font-face {font-family:Moda;src:url(fonts/Moda.ttf);font-style:italic;font-weight:600;font-display:swap}
+.identity {font-size:min(9.4vw,125px);text-align:left}
+.identity h1 {position:relative;font:inherit;line-height:1;width:fit-content}
+.identity h1 :is(em,i) {display:block;font:italic 600 max(18px,.23em)/1 Moda,Georgia,serif;color:#fff5ee}
+.identity .name {display:block;color:#ffabc5;font:900 1em/.98 Fraunces,serif;letter-spacing:-.068em;white-space:nowrap;margin-left:-.035em}
+.identity .name span {font:normal .32em/1 serif;vertical-align:.16em;margin-left:.12em}
+.identity h1 i {position:absolute;right:6%;top:88%;font-size:.41em;rotate:-6deg;text-shadow:1px 2px 4px #30142588}
+.identity .chat {display:block;width:fit-content;margin-top:clamp(32px,4.2vw,60px);font:500 14px/1.4 Poppins,sans-serif;background:#ffabc5;color:#361627;padding:12px 21px;border-radius:30px}
+.identity .chat:hover {background:#fff5ee}
+@media(max-width:650px){
+  .identity {font-size:15vw}
+  .cover .orbit {width:30%;align-self:flex-end;margin-bottom:-10px}
+  .identity h1 i {font-size:max(.41em,24px)}
+}
+
+.opening :is(.navbar,.work-page,footer) {opacity:0}
+@font-face{font-family:"Space Mono";src:url(fonts/space-mono.woff2);font-weight:700;font-display:swap}
+body.opening{overflow:hidden}
+#hello{
+  position:fixed;inset:0;z-index:9000;display:grid;place-items:center;
+  width:100%;height:100%;border:none;padding:0;background:none;
+  touch-action:none;color:#fff5ed;cursor:var(--arrow,pointer);
+  --size:min(62vw,42dvh,312px);
+}
+#hello:focus-visible{outline:3px solid #ff98bb;outline-offset:-6px}
+#hello .orbit{align-self:center;width:var(--size);margin:0;pointer-events:none}
+#hello .eye{position:absolute;left:7.77%;top:3.62%;width:84.04%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;opacity:0}
+#hello .greeting,#hello .cue{position:absolute;translate:0 -50%;white-space:nowrap}
+#hello .greeting{
+  top:calc(50% - var(--size)*.73);font:700 min(8.4vw,6vmin,48px)/1.16 "Space Mono",monospace;
+  letter-spacing:-.045em;text-transform:none
+}
+#hello small{display:block;font-size:.51em;letter-spacing:-.02em;margin-top:.55em;color:#f3e6df}
+#hello small::after{content:"";display:inline-block;background:#ff98bb;height:1em;width:2px;vertical-align:middle;margin-left:4px}
+#hello .cue{top:calc(50% + var(--size)*.65);font:500 12px Poppins,sans-serif;color:#ffdaea;letter-spacing:.04em}
+#hello .ring,#hello .dust{position:absolute;pointer-events:none}
+#hello .ring{border:1px solid #ff8fb3;border-radius:50%;width:var(--size);aspect-ratio:1;box-shadow:0 0 20px #ff8fb380,inset 0 0 30px #ffabb960}
+#hello .dust{font:24px serif;color:#ff98bb}
+#hello .dust:nth-child(odd){color:#ffe4c4}
+
+body.landing-glide{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .chat svg{transition:translate .25s}
+  .chat:is(:hover,:focus-visible) svg{translate:3px -3px}
+  .piece.revealed .caption{animation:enter .45s .12s backwards}
+  .landing-glide .cover .orbit{visibility:hidden}
+  @keyframes nod{0%,90%,100%{transform:none}95%{transform:rotate(4deg) translateY(-3px)}}
+  .cover .orbit{animation:nod 8s 2s infinite}
+}

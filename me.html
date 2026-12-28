@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Me? | Haneul Mo</title>
-  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="icon" type="image/png" href="images/shared/favicon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,24 +13,23 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="me.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="portfolio.js"></script>
 </head>
 
-<body>
+<body class="portfolio about">
 
 <!-- ================= NAV ================= -->
 <!-- NAVBAR -->
   <header class="navbar">
-    <a href="index.html" class="logo">Haneul Mo</a>
+    <a class="signature" href="index.html" aria-label="Haneul Mo, home">H<span>ANEUL </span>M<span>O</span><b>.</b></a>
 
-    <nav class="main-nav">
-      <a href="index.html">Work</a>
-      <a href="me.html" class= "active" >Me?</a>
+    <nav class="main-nav" id="links" aria-label="Main">
+      <a href="index.html#selected">Work</a>
+      <a href="me.html" class="active">Me?</a>
       <a href="littlethings.html">Little Things</a>
     </nav>
 
-    <div class="hamburger">
-      <i class="fa-solid fa-bars"></i>
-    </div>
   </header>
 
 
@@ -73,7 +72,7 @@
 <section class="section story">
   <div class="story-image">
     <div class="photo-frame">
-      <img src="images/babyme.jpg" alt="Young Haneul using a computer">
+      <img src="images/about/babyme.jpg" alt="Young Haneul using a computer">
       <p class="photo-caption">me + one very chunky computer</p>
     </div>
   </div>
@@ -139,27 +138,27 @@
         <div class="making-grid">
 
             <figure class="making-card card-one">
-                <img src="images/drawing.jpg" alt="One of Haneul's drawings">
+                <img src="images/about/drawing.jpg" alt="One of Haneul's drawings">
                 <figcaption>one of my old drawings</figcaption>
             </figure>
 
             <figure class="making-card card-two">
-                <img src="images/edit.jpg" alt="Video editing project">
+                <img src="images/about/edit.jpg" alt="Video editing project">
                 <figcaption>an edit i spent way too long on</figcaption>
             </figure>
 
             <figure class="making-card card-three">
-                <img src="images/coding.jpg" alt="Coding project">
+                <img src="images/about/coding.jpg" alt="Coding project">
                 <figcaption>tried coding a chrome extension</figcaption>
             </figure>
 
             <figure class="making-card card-four">
-                <img src="images/design.jpg" alt="Design project">
+                <img src="images/about/design.jpg" alt="Design project">
                 <figcaption>design I made for a client at mom's shop</figcaption>
             </figure>
 
             <figure class="making-card card-five">
-                <img src="images/photo.JPG" alt="Photo taken by Haneul">
+                <img src="images/about/photo.JPG" alt="Photo taken by Haneul">
                 <figcaption>a photo I'm proud of</figcaption>
             </figure>
 
@@ -196,35 +195,18 @@
   <footer id="contact">
     <p>© 2026 by Haneul Mo</p>
 
-    <div class="footer-info">
-      <div>
-        <h4>Email</h4>
-        <p>littlemo.artstudio@gmail.com</p>
-      </div>
-
-      
-        <div>
-    <h4>Follow</h4>
-
+    <a class="mail" href="mailto:littlemo.artstudio@gmail.com">littlemo.artstudio@gmail.com</a>
     <div class="social-icons">
-       <!-- <a href="https://github.com/YOURUSERNAME" target="_blank">
-            <i class="fa-brands fa-github"></i>
-        </a>
-
-        <a href="https://linkedin.com/in/YOURUSERNAME" target="_blank">
-            <i class="fa-brands fa-linkedin-in"></i>
-        </a> -->
-
-        <a href="https://instagram.com/littemo_art" target="_blank">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://tiktok.com/@littlemo_art" target="_blank">
-            <i class="fa-brands fa-tiktok"></i>
-        </a>
-    </div>
-</div>
-      
+      <a href="https://instagram.com/littlemo_art" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="https://tiktok.com/@littlemo_art" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M13 2h3.6c.3 3.1 2.1 5 5.1 5.3v3.6c-2-.1-3.7-.7-5.1-1.8v6.5A6.8 6.8 0 1 1 11 8.9v3.8a3.1 3.1 0 1 0 2 2.9Z"/>
+        </svg>
+      </a>
     </div>
   </footer>
 
