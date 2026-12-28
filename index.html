@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" href="previews/hoodie.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/space-mono.woff2" crossorigin>
   <title>Work | Haneul Mo</title>
   <link rel="icon" type="image/png" href="images/shared/favicon.png">
   <link rel="stylesheet" href="style.css">
@@ -49,10 +47,10 @@
         </filter>
       </svg>
       <a class="orbit" href="me.html" aria-label="More about Haneul">
-        <img src="images/shared/profile.png" alt="Haneul in a red hoodie">
+        <img src="previews/hoodie.webp" fetchpriority="high" alt="Haneul in a red hoodie">
         <svg aria-hidden="true" viewBox="80 84 476 442" fill="none">
           <defs><path id="flare" d="M0 -50Q4 -5 41 0Q4 5 0 50Q-4 5 -41 0Q-4 -5 0 -50" fill="currentColor"/></defs>
-          <path d="M149 313C28 425 75 478 273 407M427 329Q567 228 550 182" stroke="currentColor" stroke-width="2.6"/>
+          <path d="M143 319C29 433 91 489 205 450M477 299Q567 228 550 182" stroke="currentColor" stroke-width="2.6"/>
           <circle cx="545" cy="195" r="9.5" fill="currentColor"/>
           <use href="#flare" transform="translate(137 136)"/>
           <use href="#flare" transform="translate(494 455) scale(1.38)"/>
@@ -79,12 +77,12 @@
           <p>I missed seeing my week at a glance, so I built a calendar for UC San Diego students using their existing class schedules.</p>
           <b>View case study</b>
         </div>
-        <img src="images/triton-schedule/triton-hero.png" alt="Triton Schedule weekly calendar extension">
+        <img src="previews/triton.webp" fetchpriority="high" srcset="previews/triton-sm.webp 720w, previews/triton.webp 1478w" sizes="96vw" alt="Triton Schedule weekly calendar extension">
       </a>
 
       <!-- LITTLE MO ART -->
       <a href="littlemoart.html" class="project-item piece" data-category="video">
-        <div class="crop"><img loading="lazy" src="images/littlemo/cover.jpg" alt="Little Mo Art"></div>
+        <div class="crop"><img loading="lazy" src="previews/littlemo.webp" srcset="previews/littlemo-sm.webp 720w, previews/littlemo.webp 1200w" sizes="(max-width: 700px) 96vw, 55vw" alt="Little Mo Art"></div>
         <div class="caption">
           <div>
             <h3>Little Mo Art</h3>
@@ -95,7 +93,7 @@
 
       <!-- UI / UX -->
       <a href="inabox.html" class="project-item piece" data-category="uiux">
-        <div class="crop"><img loading="lazy" src="images/in-a-box/inabox_cover.jpg" alt="In a Box project"></div>
+        <div class="crop"><img loading="lazy" src="previews/box.webp" srcset="previews/box-sm.webp 720w, previews/box.webp 1200w" sizes="(max-width: 700px) 96vw, 55vw" alt="In a Box project"></div>
         <div class="caption">
           <div>
             <h3>In a Box</h3>
@@ -105,7 +103,7 @@
       </a>
 
       <a href="vals-kitchen-split.html" class="project-item piece" data-category="uiux">
-        <div class="crop"><img loading="lazy" src="images/vals-kitchen/vals_cover.jpg" alt="Val's Vegan Kitchen"></div>
+        <div class="crop"><img loading="lazy" src="previews/vals.webp" srcset="previews/vals-sm.webp 720w, previews/vals.webp 1200w" sizes="(max-width: 700px) 96vw, 55vw" alt="Val's Vegan Kitchen"></div>
         <div class="caption">
           <div>
             <h3>Val's Vegan Kitchen</h3>
@@ -116,7 +114,7 @@
 
       <!-- GRAPHIC DESIGN -->
       <a href="currency_burma.html" class="project-item piece" data-category="graphic">
-        <div class="crop"><img loading="lazy" src="images/currency-burma/cover.jpg" alt="Currency Burma logo"></div>
+        <div class="crop"><img loading="lazy" src="previews/currency.webp" alt="Currency Burma logo"></div>
         <div class="caption">
           <div>
             <h3>Currency Burma</h3>
@@ -126,7 +124,7 @@
       </a>
 
       <a href="sichuankitchen.html" class="project-item piece" data-category="graphic">
-        <div class="crop"><img loading="lazy" src="images/sichuan/sichuan_cover.jpg" alt="Sichuan Kitchen brand identity"></div>
+        <div class="crop"><img loading="lazy" src="previews/sichuan.webp" srcset="previews/sichuan-sm.webp 720w, previews/sichuan.webp 1200w" sizes="(max-width: 700px) 96vw, 55vw" alt="Sichuan Kitchen brand identity"></div>
         <div class="caption">
           <div>
             <h3>Sichuan Kitchen</h3>
@@ -136,7 +134,7 @@
       </a>
 
       <a href="thidapotteryart.html" class="project-item piece" data-category="graphic">
-        <div class="crop"><img loading="lazy" src="images/pottery/thida_cover.jpg" alt="Thida Lwin Pottery Arts pamphlet"></div>
+        <div class="crop"><img loading="lazy" src="previews/pottery.webp" srcset="previews/pottery-sm.webp 720w, previews/pottery.webp 1200w" sizes="(max-width: 700px) 96vw, 55vw" alt="Thida Lwin Pottery Arts pamphlet"></div>
         <div class="caption">
           <div>
             <h3>Thida Lwin Pottery Arts</h3>
@@ -147,7 +145,7 @@
 
       <!-- PHOTOGRAPHY -->
       <a href="sunriseinbagan.html" class="project-item piece" data-category="photo">
-        <div class="crop"><img loading="lazy" src="images/about/photo.JPG" alt="Sunrise in Bagan photography series"></div>
+        <div class="crop"><img loading="lazy" src="previews/bagan.webp" srcset="previews/bagan-sm.webp 720w, previews/bagan.webp 1200w" sizes="(max-width: 700px) 96vw, 55vw" alt="Sunrise in Bagan photography series"></div>
         <div class="caption">
           <div>
             <h3>Sunrise in Bagan</h3>
@@ -158,7 +156,7 @@
 
             <!-- sd skies looking up -->
       <a href="lookingupsd.html" class="project-item piece" data-category="photo">
-        <div class="crop"><img loading="lazy" src="images/lookingup/sdsky (8).jpg" alt="San Diego skyline"></div>
+        <div class="crop"><img loading="lazy" src="previews/sky.webp" srcset="previews/sky-sm.webp 720w, previews/sky.webp 1200w" sizes="(max-width: 700px) 96vw, 55vw" alt="San Diego skyline"></div>
         <div class="caption">
           <div>
             <h3>LOOKING UP: San Diego</h3>
@@ -169,7 +167,7 @@
 
       <!-- VIDEO -->
       <a href="simplejoy.html" class="project-item piece" data-category="video">
-        <div class="crop"><img loading="lazy" src="images/simple_joy/simplejoy_cover1.jpg" alt="Simple Joy animatic"></div>
+        <div class="crop"><img loading="lazy" src="previews/joy.webp" srcset="previews/joy-sm.webp 720w, previews/joy.webp 930w" sizes="(max-width: 700px) 96vw, 55vw" alt="Simple Joy animatic"></div>
         <div class="caption">
           <div>
             <h3>Simple Joy</h3>

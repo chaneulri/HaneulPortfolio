@@ -4,9 +4,8 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const disabled = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  const page = document.querySelector('.work-page');
   let w, h, cell, front, back, image, raf, last, accumulator, touched;
-  let pointer, previousScroll = scrollY, lastDrop = performance.now();
+  let pointer;
 
   function drop(x, y, radius, power) {
     if (disabled.matches || document.hidden) return;
@@ -32,13 +31,14 @@
     raf = 0;
     pointer = null;
     if (disabled.matches) return;
-    cell = Math.max(2, Math.sqrt(innerWidth*innerHeight/180000));
+    const budget = navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4 ? 85000 : 180000;
+    cell = Math.max(2, Math.sqrt(innerWidth*innerHeight/budget));
     w = canvas.width = Math.ceil(innerWidth/cell);
     h = canvas.height = Math.ceil(innerHeight/cell);
     front = new Float32Array(w*h);
     back = new Float32Array(w*h);
     image = ctx.createImageData(w,h);
-    drop(innerWidth*.58,innerHeight*.4,32,2.6);
+
   }
 
   function step() {
@@ -53,7 +53,9 @@
 
   function draw(now) {
     raf = 0;
-    if (disabled.matches || now-touched > 3100) {
+    if (disabled.matches || now-touched > 450) {
+      front.fill(0);
+      back.fill(0);
       ctx.clearRect(0,0,w,h);
       return;
     }
@@ -64,7 +66,7 @@
       accumulator--;
     }
     const pixels = image.data;
-    const fade = Math.min(1,(3100-now+touched)/700);
+    const fade = Math.min(1,(450-now+touched)/400);
     for (let i=w+1;i<front.length-w-1;i++) {
       const dx = front[i+1]-front[i-1], dy = front[i+w]-front[i-w];
       const tilt = (dx*.55+dy*.83)*2.25;
@@ -80,10 +82,11 @@
     raf = requestAnimationFrame(draw);
   }
 
-  page.addEventListener('pointermove', e => {
+  window.addEventListener('pointermove', e => {
+    if (disabled.matches || e.pointerType !== 'mouse' || document.body.classList.contains('opening')) return;
     const x=e.clientX,y=e.clientY;
     const distance=pointer ? Math.hypot(x-pointer.x,y-pointer.y) : 0;
-    if (pointer && distance<7) return;
+    if (pointer && distance<1) return;
     const steps=Math.min(6,Math.ceil(distance/13));
     if (distance<160) {
       for (let i=1;i<steps;i++) {
@@ -92,20 +95,8 @@
     }
     drop(x,y,19,.55);
     pointer={x,y};
-  },{passive:true});
-  page.addEventListener('pointerleave',()=>{pointer=null});
-  page.addEventListener('pointerdown',e=>{
-    drop(e.clientX,e.clientY,29,3.6);
-    // A second, smaller disturbance produces the trailing ring.
-    setTimeout(()=>drop(e.clientX,e.clientY,21,-1.8),145);
-  },{passive:true});
-  window.addEventListener('scroll',()=>{
-    if (Math.abs(scrollY-previousScroll)<105) return;
-    const now=performance.now();
-    const speed=Math.min(2, Math.abs(scrollY-previousScroll)/Math.max(16,now-lastDrop));
-    lastDrop=now; previousScroll=scrollY;
-    drop(innerWidth*(.5+.43*Math.sin(scrollY*.004)),innerHeight*.61,23+speed*4,.75+speed*.35);
-  },{passive:true});
+  },{passive:true,capture:true});
+  document.documentElement.addEventListener('pointerleave',()=>{pointer=null});
   window.addEventListener('resize',resize);
   disabled.addEventListener('change',resize);
   resize();

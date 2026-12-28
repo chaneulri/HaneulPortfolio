@@ -105,7 +105,6 @@ function stir() {
   frame = requestAnimationFrame(ripple);
 }
 title.addEventListener("pointermove", stir);
-title.addEventListener("pointerdown", stir);
 
 
 // Start at the wink, or immediately for returning visitors.
