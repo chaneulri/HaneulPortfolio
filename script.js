@@ -23,31 +23,31 @@ const nextFlow = document.getElementById("nextFlow");
 
 const flows = [
   {
-    img: "images/in-a-box/userflow-home.jpg",
+    img: "media/in-a-box-userflow-home.webp",
     label: "Home"
   },
   {
-    img: "images/in-a-box/userflow-recipe-guide.jpg",
+    img: "media/in-a-box-userflow-recipe-guide.webp",
     label: "Recipe Guide"
   },
   {
-    img: "images/in-a-box/userflow-packages.jpg",
+    img: "media/in-a-box-userflow-packages.webp",
     label: "Packages Offered"
   },
   {
-    img: "images/in-a-box/userflow-bake.jpg",
+    img: "media/in-a-box-userflow-bake.webp",
     label: "Bake at Home Sets"
   },
   {
-    img: "images/in-a-box/userflow-ingredients.jpg",
+    img: "media/in-a-box-userflow-ingredients.webp",
     label: "Ingredients"
   },
   {
-    img: "images/in-a-box/userflow-contact.jpg",
+    img: "media/in-a-box-userflow-contact.webp",
     label: "Contact Us"
   },
   {
-    img: "images/in-a-box/userflow-other-items.jpg",
+    img: "media/in-a-box-userflow-other-items.webp",
     label: "Other Items"
   }
 ];
@@ -148,13 +148,13 @@ const prevWireframeModal = document.getElementById("prevWireframeModal");
 const nextWireframeModal = document.getElementById("nextWireframeModal");
 
 const wireframes = [
-  "images/in-a-box/wireframe-home.png",
-  "images/in-a-box/wireframe-recipe-guide.png",
-  "images/in-a-box/wireframe-packages.png",
-  "images/in-a-box/wireframe-bake.png",
-  "images/in-a-box/wireframe-ingredients.png",
-  "images/in-a-box/wireframe-contact.png",
-  "images/in-a-box/wireframe-other-items.png"
+  "media/in-a-box-wireframe-home.webp",
+  "media/in-a-box-wireframe-recipe-guide.webp",
+  "media/in-a-box-wireframe-packages.webp",
+  "media/in-a-box-wireframe-bake.webp",
+  "media/in-a-box-wireframe-ingredients.webp",
+  "media/in-a-box-wireframe-contact.webp",
+  "media/in-a-box-wireframe-other-items.webp"
 ];
 
 let currentWireframe = 0;

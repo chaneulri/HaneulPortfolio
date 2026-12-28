@@ -135,11 +135,8 @@ if (document.body.matches(".portfolio:not(.landing,.about,.things)")) {
   topButton.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M10 17V3M4 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.body.append(topButton);
   const update = () => {
-    const range = document.documentElement.scrollHeight - innerHeight;
-    bar.style.setProperty('--read',range > 0 ? Math.max(0,Math.min(1,scrollY/range)) : 0);
     topButton.hidden = scrollY < innerHeight;
   };
-  bar.classList.add('reading');
   topButton.onclick = () => {
     bar.querySelector('a').focus({preventScroll:true});
     scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
