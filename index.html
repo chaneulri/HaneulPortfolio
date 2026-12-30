@@ -12,7 +12,12 @@
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="portfolio.css">
   <script defer src="portfolio.js"></script>
-</head>
+<style>.bill-pair{display:flex;justify-content:center;align-items:center;gap:4%;width:100%;isolation:isolate}
+.bill-pair img,.project-hero .bill-pair img,.collection .bill-pair img{width:40%;height:auto;max-height:none;margin:0;display:block;object-fit:contain;border:5px solid #251e1a;box-sizing:border-box;border-radius:12% / 6%;box-shadow:0 14px 22px #70311128;rotate:-7deg;translate:0 -4%}
+.bill-pair img+img{rotate:7deg;translate:0 4%}
+.crop.bill-cover{background:#fff0bf;display:grid;place-items:center;container-type:size}
+.bill-cover .bill-pair{width:min(90%,95cqh)}
+</style></head>
 
 <body class="work-body portfolio landing">
   <canvas id="threads" aria-hidden="true"></canvas>
@@ -80,6 +85,10 @@
         <img src="previews/triton.webp" fetchpriority="high" srcset="previews/triton-sm.webp 720w, previews/triton.webp 1478w" sizes="96vw" alt="Triton Schedule weekly calendar extension">
       </a>
 
+      <a href="who-ate-what.html" class="project-item piece" data-category="uiux">
+        <div class="crop bill-cover"><div class="bill-pair"><img loading="lazy" src="waa-home.webp" alt="Who Ate What? receipt scanner"><img loading="lazy" src="waa-share.webp" alt="Assigning shared dishes and drinks to three diners"></div></div>
+        <div class="caption"><div><h3>Who Ate What?</h3><p>UI / UX · Live web app</p></div></div>
+      </a>
       <a href="food-bidding.html" class="project-item piece" data-category="uiux">
         <div class="crop" style="background:#e4ddf5"><img loading="lazy" src="food/foodBidding_hero.webp" style="object-fit:contain" alt="Food Bidding mobile screens"></div>
         <div class="caption"><div><h3>Food Bidding</h3><p>UI / UX · Mobile Interaction Design</p></div></div>
