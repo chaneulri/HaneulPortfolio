@@ -1,0 +1,183 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Afterhours · Browser prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121521;color:#fff;font:15px 'Segoe UI',Arial,sans-serif}main{position:relative;height:max(650px,100svh);overflow:hidden;display:grid;place-items:center}#scene,#veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#veil{mix-blend-mode:multiply}header,footer{position:absolute;text-align:center;left:0;right:0}header{top:5%}footer{bottom:4%;font-size:13px;color:#dddbee;line-height:1.7}h1{font:italic 34px Georgia;margin:0 0 18px}nav{display:inline-flex;padding:5px;background:#101328bd;border-radius:30px;border:1px solid #ffffff2b}button{color:inherit;font:inherit;border:none;background:none;cursor:pointer;padding:9px 16px;border-radius:21px}button:hover{background:#ffffff18}nav [aria-pressed=true]{background:#fff4dd;color:#211b2e}aside{position:relative;display:flex;align-items:center;justify-content:center;gap:32px}article{width:min(330px,91vw);background:#24252bee;border:1px solid #ffffff30;box-shadow:0 20px 55px #100c244d,inset 0 1px #ffffff12;border-radius:12px;padding:18px 22px;--c:#72cbff;backdrop-filter:blur(22px);user-select:none}section,label,summary{display:flex;align-items:center;justify-content:space-between}section{cursor:move;touch-action:none;font-weight:600}section button{padding:5px 8px;font-weight:400}label{margin:20px 0 7px}output{color:var(--c);font-variant-numeric:tabular-nums}input{appearance:none;width:100%;margin:0;height:28px;background:transparent;cursor:pointer;--bar:linear-gradient(to right,var(--c) var(--p),#ffffff38 var(--p))}input::-webkit-slider-runnable-track{height:6px;border-radius:8px;background:var(--bar)}input::-webkit-slider-thumb{appearance:none;background:var(--c);width:20px;height:20px;border:4px solid #35353a;border-radius:50%;margin-top:-7px;box-shadow:0 0 0 1px #ffffff40}input::-moz-range-track{background:var(--bar);height:6px}input::-moz-range-thumb{background:var(--c)}summary{border-top:1px solid #ffffff20;padding-top:12px;margin-top:18px;font-size:13px}summary button{background:#ffffff10}summary button:last-child{color:var(--c)}.warm{background:#251d1bf5;--c:#ffc58b;color:#ffeece;border-radius:30px;padding:22px 26px}.warm section{font:italic 24px Georgia}.warm input::-webkit-slider-runnable-track{height:12px}.warm input::-webkit-slider-thumb{margin-top:-4px;border:2px solid #fff2db;background:#fff2db}.warm input:last-of-type{--bar:linear-gradient(90deg,#aac3ed,#fff1cc,#ff9038)}.play{background:#211f41;--c:#ffdb87;border-radius:32px;width:176px;text-align:center;padding:13px 14px}.play section{justify-content:space-between;color:#c0bbdf}.play input:first-of-type{writing-mode:vertical-lr;direction:rtl;height:145px;width:36px;--bar:linear-gradient(to top,var(--c) var(--p),#ffffff20 var(--p))}.play input:first-of-type::-webkit-slider-runnable-track{width:10px;height:100%}.play input:first-of-type::-webkit-slider-thumb{margin:0 -7px;width:24px;height:24px;border:3px solid #fff3c8}.play label{font-size:13px;margin:7px 0 12px}.play summary button{padding:7px 10px}.play summary{margin-top:6px}.play svg{display:block;margin:auto;width:68px}.mini .extra,.mini svg{display:none}.mini label{margin-top:6px}article[hidden]{display:none}#reset{text-decoration:underline;padding:0 5px}@media(max-width:500px){nav button{font-size:13px;padding:9px 12px}header{top:2%}footer{bottom:2%;font-size:12px}h1{margin-bottom:9px;font-size:28px}}
+</style>
+<main><img id="scene" alt="Geisel Library" style="object-fit:cover" src="geisel.webp"><div id="veil"></div>
+<style>
+main{height:100svh;min-height:420px}header{top:20px;font-size:13px}nav button{padding:8px 12px}aside{position:absolute;display:block;bottom:15%;right:6%;width:254px;padding:10px;background:#211c21f5;border-radius:25px;box-shadow:0 14px 42px #120e2444,inset 0 0 0 1px #fff2;color:#fff2dc;--c:#ffca84;font-size:13px}
+.row,footer{display:flex;align-items:center;gap:4px}
+.row{height:32px;cursor:move;touch-action:none}
+.row input{width:110px;flex:none}output{width:35px;text-align:right}
+aside button,footer button{padding:0;min-width:30px;min-height:30px;font-size:18px}
+aside.full{padding:15px 18px;border-radius:20px;width:274px}
+.full .row input,.full .row output,aside:not(.full) .big,[hidden]{display:none!important}
+strong{flex:1;font:italic 20px Georgia}label{margin:14px 0 2px}
+#heat{--bar:linear-gradient(90deg,#aecaf7,#ffedcb,#ff994d)}
+#more{border-top:1px solid #fff2;margin-top:10px;padding-top:10px;font-size:12px;line-height:1.8}
+#more button{font-size:13px;color:#ffca84;padding:0 6px}
+footer{bottom:0;background:#161523e8;height:46px;padding:0 18px;justify-content:flex-end;gap:14px}
+footer button{color:#ffca84;font-size:23px;background:#fff1}footer span{margin-right:auto;font-size:12px}
+#moon{color:#ffca84;font-size:22px}#caption{position:absolute;bottom:16%;font-size:clamp(15px,2vw,24px);text-shadow:0 2px 4px black;pointer-events:none}
+@media(max-width:850px){aside{bottom:32%}#caption{bottom:17%}}
+aside:not(.full){width:280px}
+.row input{width:104px}
+#exitApp:hover,#exitApp:focus-visible{background:#ad3944;color:white}
+#restart{background:#211c21}
+#veil{transition:opacity 1.2s ease}
+@media(prefers-reduced-motion:reduce){#veil{transition:none}}
+dialog{color:#fff1dc;background:#241e21;border:1px solid #ffffff29;padding:22px;width:min(310px,94vw);border-radius:22px;font-size:14px;--c:#ffca84;color-scheme:dark}
+dialog::backdrop{background:#0c061847;backdrop-filter:blur(4px)}
+dialog p{color:#cfc2bd;font-size:13px;line-height:1.65}
+dialog input:not([type=range]){appearance:auto;width:auto;accent-color:#ffca84}
+dialog select,#mins{background:#3b3235;color:inherit;padding:8px;border:0;border-radius:8px;font:inherit;width:100%}
+#mins{width:80px}#choices{display:flex;gap:5px;margin:20px 0}#choices button{flex:1;padding:10px 0;background:#ffffff10}
+#choices [aria-pressed=true],.primary{background:#ffca84;color:#261a17}
+.primary,#trial{width:100%;margin-top:12px;padding:12px}#trial{color:#ffca84;margin:0}
+.back{float:right;padding:2px 8px;font-size:20px}#clockBtn{width:100%;margin-top:10px;padding:10px 0 0;border-top:1px solid #fff2;border-radius:0;text-align:left;font-size:13px}#remaining{float:right;color:#ffca84}
+#warning,#wake{position:absolute;background:#241e21;color:#ffca84;padding:14px 22px}#warning{top:80px}#wake{inset:0;border-radius:0;background:black;z-index:5}
+#counter{display:block;text-align:center;font:36px monospace}
+aside{max-width:96vw;transition:width .2s ease}aside output{cursor:text}
+#panel.ticking:after{content:attr(data-time);position:absolute;right:12px;bottom:0;color:#ffca84;font-size:10px}
+#panel.full.ticking:after{display:none}
+#moon svg{vertical-align:middle}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+#panel,#panel.full{width:176px;padding:10px 16px 16px;border-radius:30px;text-align:center;--c:#ffdb87;background:#211f41;color:#f7f3ff;right:5%;bottom:20%;scrollbar-width:thin}
+#panel.full .small{display:none}
+#moon svg{width:52px;height:52px}
+#panel label{margin:6px 0 8px}
+#quick,#light{writing-mode:vertical-lr;direction:rtl;width:36px;height:146px;--bar:linear-gradient(to top,var(--c) var(--p),#ffffff30 var(--p))}
+:is(#quick,#light)::-webkit-slider-runnable-track{height:100%;width:10px}
+:is(#quick,#light)::-webkit-slider-thumb{margin:0 -7px;width:24px;height:24px;border:3px solid #fff3c8}
+:is(#quick,#light)::-moz-range-track{width:10px;height:100%}
+#clockBtn{font-size:12px}
+#panel.ticking:after{right:42%;bottom:3px}
+@media(max-width:700px){#panel,#panel.full{right:calc(50% - 88px);bottom:25%}#caption{bottom:12%}}
+#panel{width:94px;padding:8px 6px 15px;border-radius:24px}
+#panel.full{width:146px;padding:8px 10px 14px}
+#panel output,#panel:not(.full) label{display:none}
+#panel label{justify-content:center;font-size:12px}
+#panel #handle{gap:0;height:38px;align-items:flex-end;position:relative}
+#handle span{position:absolute;top:-5px;left:0;width:100%;height:14px;font-size:0}
+#handle span:after{content:"";display:block;width:24px;height:3px;border-radius:4px;margin:5px auto;background:#fff4}
+#handle button{flex:1;min-width:0;min-height:26px;font-size:16px}
+#moon svg{width:40px;height:40px}
+#quick{margin-top:6px}
+#panel.ticking:after{right:0;width:100%}
+@media(max-width:700px){#panel{right:calc(50% - 47px)}#panel.full{right:calc(50% - 73px)}}
+</style>
+<header><nav><button>Compact</button><button>Expanded</button><button>Minimized</button></nav><button hidden id="restart">Reopen Afterhours</button></header>
+<div id="caption">“Just one more episode.”</div>
+<aside id="panel">
+<div class="row" id="handle"><span style="flex:1;text-align:left">⠿</span><button class="big" id="opts" title="Settings">•••</button><button id="fold" title="Expand">⌃</button><button id="hideBtn" title="Minimize to taskbar · Keep filter on" aria-label="Minimize to taskbar">−</button><button id="exitApp" title="Quit Afterhours and restore display" aria-label="Quit Afterhours">×</button></div>
+<button id="moon" title="Pause filter">☾</button>
+<div class="small"><label for="quick">Brightness<output></output></label><input aria-orientation="vertical" id="quick" type="range"></div>
+<div class="big"><label for="light">Brightness<output></output></label><input id="light" aria-orientation="vertical" type="range">
+<label for="heat">Warmth<output></output></label><input id="heat" type="range">
+<button id="clockBtn">◷　Sleep timer <span id="remaining">Off ›</span></button></div></aside>
+<dialog id="timerBox"><button class="back" aria-label="Close timer">×</button><strong>Sleep timer</strong>
+<div id="setup"><div id="choices"><button>15 min</button><button>30 min</button><button>60 min</button></div>
+<label>Minutes<input id="mins" type="number" min="1" max="720" value="30"></label>
+<label for="actionType">When time runs out</label>
+<select id="actionType"><option>Gradually dim</option><option>Turn off display</option><option>Put computer to sleep</option></select>
+<p>Preview only. Your computer stays awake.</p>
+<button class="primary" id="begin">Start timer</button><button id="trial">Try in 10 seconds</button></div>
+<div id="activeTimer" hidden><p id="description"></p><strong id="counter"></strong><button id="stopTimer" class="primary">Cancel timer</button></div></dialog>
+<dialog id="prefs"><button class="back" aria-label="Close settings">×</button><strong>Preferences</strong>
+<label>Remember my settings<input id="remember" type="checkbox" checked></label>
+<label for="alpha">Widget opacity <span id="opacityText"></span></label><input type="range" id="alpha" min="60" max="100" value="96">
+<label>Keyboard shortcuts<input id="keys" type="checkbox" checked></label>
+<select id="mods" aria-label="Shortcut modifiers"><option>Alt + Shift</option><option>Ctrl + Shift</option></select>
+<p>↑ ↓　Brightness　 ·　 ← →　Warmth<br>H　Show / hide　 ·　 N　Pause / resume<br>Ctrl + Alt + R　 Emergency reset</p>
+<details><summary>Windows options · Preview</summary><label>Launch with Windows<input type="checkbox" id="startup"></label><label>Always on top<input type="checkbox" id="pin" checked></label><p>These switches only save your preference in this demo.</p></details>
+<button id="restore" class="primary">Reset filter</button></dialog>
+<button hidden id="warning"></button><button hidden id="wake"></button>
+<footer><span>Browser preview</span><button title="Show or hide Afterhours" id="tray">☾</button>◔　▰　1:32 AM</footer></main>
+<script>
+let b=42,w=35,on=true,mode=0,last=0,enabled=true
+const tabs=[...document.querySelectorAll('nav button')]
+function fit(){let r=panel.getBoundingClientRect();if(panel.hidden)return
+if(r.top<68||r.bottom>innerHeight-50||panel.style.left){panel.style.left=Math.max(0,Math.min(innerWidth-r.width,r.left))+'px';panel.style.top=Math.max(65,Math.min(innerHeight-50-r.height,r.top))+'px';panel.style.bottom='auto';panel.style.maxHeight='calc(100svh - 118px)';panel.style.overflow='auto'}}
+function show(i){mode=i;if(i!==2)last=i;panel.hidden=i===2;panel.classList.toggle('full',i===1);fold.textContent=i?'⌄':'⌃';fold.title=i?'Compact':'Expand';tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j));fit()}
+function paint(){
+[quick,light,heat].forEach((el,i)=>{el.value=i===2?w:b;el.title=(i===2?'Warmth ':'Brightness ')+el.value+'%';el.style.setProperty('--p',el.value+'%');document.querySelectorAll('output')[i].textContent=el.value+'%'})
+let d=.28+.72*b/100
+veil.style.background=on?'rgb('+255*d+','+d*(255-w*.56)+','+d*(255-w*1.46)+')':'transparent'
+moon.title=on?'Pause filter':'Resume filter';tray.textContent=on?'☾':'☀'
+let level=on?b:100
+moon.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24"><mask id="phase"><rect width="24" height="24" fill="white"/><circle cx="'+(15+level*.12)+'" cy="9" r="8" fill="black"/></mask><circle cx="12" cy="12" r="8" fill="currentColor" mask="url(#phase)"/><circle cx="12" cy="12" r="10.5" opacity="'+level/100+'" stroke="currentColor" stroke-width="2" stroke-dasharray="2 6.25" fill="none"/></svg>';save()}
+tabs.forEach((t,i)=>t.onclick=()=>show(i))
+fold.onclick=()=>show(1-mode);hideBtn.onclick=()=>show(2);tray.onclick=()=>show(mode===2?last:2)
+moon.onclick=()=>{on=!on;paint()}
+opts.onclick=()=>prefs.showModal()
+tray.oncontextmenu=e=>{e.preventDefault();show(1);opts.click()}
+restore.onclick=()=>{cancelRun();prefs.close();b=100;w=0;on=true;paint()}
+
+quick.oninput=light.oninput=e=>{b=+e.target.value;on=true;paint()}
+heat.oninput=()=>{w=+heat.value;on=true;paint()}
+function adjust(n,h=false){clearInterval(fade);let v=Math.max(0,Math.min(100,(h?w:b)+n));if(h)w=v;else b=v;on=true;paint()}
+panel.addEventListener('input',()=>clearInterval(fade));panel.onwheel=e=>{e.preventDefault();adjust(-Math.sign(e.deltaY)*3)}
+const menuBar=document.querySelector('nav')
+exitApp.onclick=()=>{cancelRun();
+ panel.hidden=tray.hidden=menuBar.hidden=true
+ restart.hidden=false
+ veil.style.opacity='0'
+ restart.focus()
+}
+restart.onclick=()=>{
+ restart.hidden=true
+ tray.hidden=menuBar.hidden=false
+ veil.style.opacity='1'
+ show(last)
+ fold.focus()
+}
+window.onkeydown=e=>{if(!restart.hidden)return;
+if(e.ctrlKey&&e.altKey&&e.code==='KeyR'){e.preventDefault();restore.click();return}
+if(!keys.checked||!(mods.selectedIndex?e.ctrlKey:e.altKey)||!e.shiftKey)return
+let k=e.code;if(k.startsWith('Arrow'))adjust(['ArrowUp','ArrowRight'].includes(k)?5:-5,['ArrowRight','ArrowLeft'].includes(k));else if(k==='KeyH')tray.click();else if(k==='KeyN')moon.click();else return;e.preventDefault()}
+handle.onpointerdown=e=>{if(e.target.closest('input,button,output'))return;let x=e.clientX-panel.offsetLeft,y=e.clientY-panel.offsetTop;handle.setPointerCapture(e.pointerId);handle.onpointermove=p=>{panel.style.left=p.clientX-x+'px';panel.style.top=p.clientY-y+'px';panel.style.bottom='auto';fit()}}
+handle.onlostpointercapture=()=>handle.onpointermove=null
+const controls=[keys, startup,pin,alpha,mods]
+function save(){
+ try{if(!remember.checked)localStorage.setItem('afterMini','off')
+ else localStorage.setItem('afterMini',JSON.stringify([b,w,...controls.map(c=>c.type==='checkbox'?c.checked:c.value)]))}catch{}
+}
+try{let data=localStorage.getItem('afterMini')
+ if(data==='off')remember.checked=false
+ else if(data){let [x,y,...vals]=JSON.parse(data);b=x;w=y;controls.forEach((c,i)=>c[c.type==='checkbox'?'checked':'value']=vals[i])}}catch{}
+function opacity(){panel.style.background='rgba(33,31,65,'+alpha.value/100+')';opacityText.textContent=alpha.value+'%';save()}
+prefs.oninput=opacity
+opacity()
+let deadline=0,task=0,fade=0
+function cancelRun(){
+ deadline=0;clearInterval(fade);veil.style.removeProperty('background-color');paint()
+ warning.hidden=wake.hidden=activeTimer.hidden=true;setup.hidden=false;panel.classList.remove('ticking');remaining.textContent='Off ›';timerBox.close()
+}
+function tick(){
+ if(!deadline)return
+ let left=Math.max(0,Math.ceil((deadline-Date.now())/1000))
+ let time=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')
+ remaining.textContent=counter.textContent=panel.dataset.time=time
+ if(left<=10){warning.hidden=false;warning.textContent=actionType.options[task].text+' in '+left+'s · Cancel'}
+ if(left)return
+ cancelRun()
+ if(task){prefs.close();wake.hidden=false;wake.textContent=(task===1?'Display off':'Sleeping')+' · Tap to wake (preview)';wake.focus()}
+ else{let start=b;on=true;let n=0;fade=setInterval(()=>{b=Math.round(start*(1-++n/50));paint();if(n>=50)clearInterval(fade)},60)}
+}
+function run(seconds){
+ clearInterval(fade);deadline=Date.now()+seconds*1000;task=actionType.selectedIndex
+ description.textContent=actionType.value+' in';setup.hidden=true;activeTimer.hidden=false;panel.classList.add('ticking');timerBox.close();tick()
+}
+setInterval(tick,250)
+wake.onclick=()=>wake.hidden=true
+warning.onclick=stopTimer.onclick=cancelRun
+clockBtn.onclick=()=>timerBox.showModal()
+begin.onclick=()=>{if(mins.reportValidity())run(+mins.value*60)}
+mins.required=true
+trial.onclick=()=>run(10)
+mins.oninput=()=>{for(let btn of choices.children)btn.setAttribute('aria-pressed',parseInt(btn.textContent)===+mins.value);begin.disabled=!mins.validity.valid}
+for(let btn of choices.children)btn.onclick=()=>{mins.value=parseInt(btn.textContent);mins.oninput()}
+mins.oninput()
+document.querySelectorAll('.back').forEach(btn=>btn.onclick=()=>btn.parentNode.close())
+;[quick,light,heat].forEach((el,i)=>{el.title='Double-click to enter a percentage';el.ondblclick=()=>{let v=prompt('Enter a percentage from 0 to 100',i===2?w:b);if(v&&v.trim()&&Number.isFinite(+v))adjust(Math.round(+v)-(i===2?w:b),i===2)}})
+window.onresize=fit;show(0);paint()
+</script></html>
